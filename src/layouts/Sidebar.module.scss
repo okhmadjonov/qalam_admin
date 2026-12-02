@@ -1,0 +1,175 @@
+@use "@/styles/mixins" as *;
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  background: var(--color-sidebar-bg);
+  color: var(--color-sidebar-text);
+  transition:
+    width var(--transition),
+    transform var(--transition);
+
+  @include down(lg) {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.mobileOpen {
+  @include down(lg) {
+    transform: translateX(0);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 18px;
+  border-bottom: 1px solid var(--color-sidebar-border);
+
+  a {
+    display: inline-flex;
+    border-radius: var(--radius-md);
+  }
+}
+
+.nav {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-y: auto;
+  scrollbar-color: var(--color-sidebar-active) transparent;
+}
+
+.group + .group {
+  margin-top: 18px;
+}
+
+.groupTitle {
+  padding: 0 10px 8px;
+  color: var(--color-sidebar-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  @include truncate;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-md);
+  color: var(--color-sidebar-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover {
+    background: var(--color-sidebar-hover);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.25);
+  }
+}
+
+.active {
+  background: var(--color-sidebar-active);
+  color: #fff;
+  font-weight: 600;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.label {
+  flex: 1;
+  @include truncate;
+}
+
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-warning);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.footer {
+  padding: 10px;
+  border-top: 1px solid var(--color-sidebar-border);
+}
+
+.collapseButton {
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.chevron {
+  transition: transform var(--transition);
+}
+
+// --- Yig'ilgan holat (faqat katta ekranlarda) ---
+.collapsed {
+  @include up(lg) {
+    width: var(--sidebar-width-collapsed);
+
+    .brand {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .groupTitle {
+      text-align: center;
+      padding: 0 0 6px;
+    }
+
+    .link {
+      position: relative;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .label {
+      display: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      min-width: 8px;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      font-size: 0;
+    }
+
+    .chevron {
+      transform: rotate(180deg);
+    }
+  }
+}

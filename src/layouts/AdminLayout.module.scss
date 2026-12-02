@@ -1,0 +1,59 @@
+@use "@/styles/mixins" as *;
+
+.layout {
+  min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--transition);
+
+  @include down(lg) {
+    margin-left: 0;
+  }
+}
+
+.collapsed .main {
+  @include up(lg) {
+    margin-left: var(--sidebar-width-collapsed);
+  }
+}
+
+.content {
+  max-width: var(--content-max-width);
+  padding: 32px;
+  margin: 0 auto;
+  outline: none;
+
+  @include down(md) {
+    padding: 20px 16px 32px;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: var(--color-overlay);
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.skipLink {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-weight: 600;
+
+  &:focus {
+    top: 12px;
+  }
+}

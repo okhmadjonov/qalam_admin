@@ -1,0 +1,43 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.suffix {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+// Qora sidebar ichida
+.inverted {
+  color: #fff;
+
+  .mark {
+    background: #fff;
+    color: #111;
+  }
+
+  .suffix {
+    color: var(--color-sidebar-text-muted);
+  }
+}

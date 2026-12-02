@@ -1,0 +1,89 @@
+@use "@/styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--header-height);
+  padding: 0 24px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+
+  @include down(md) {
+    padding: 0 16px;
+  }
+}
+
+.menuButton {
+  @include up(lg) {
+    visibility: hidden;
+  }
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.newButton {
+  @include down(sm) {
+    display: none;
+  }
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  margin-left: 4px;
+  border-radius: var(--radius-md);
+  text-align: left;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.userText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  @include down(md) {
+    display: none;
+  }
+}
+
+.userName {
+  font-weight: 600;
+  @include truncate;
+  max-width: 180px;
+}
+
+.userRole {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  @include truncate;
+  max-width: 200px;
+}
+
+.chevron {
+  color: var(--color-text-muted);
+
+  @include down(md) {
+    display: none;
+  }
+}
+
+.menuHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

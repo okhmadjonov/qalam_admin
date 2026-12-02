@@ -1,0 +1,95 @@
+@use "@/styles/mixins" as *;
+
+.wrap {
+  width: 100%;
+  overflow-x: auto;
+  transition: opacity var(--transition);
+}
+
+.dimmed {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  font-size: 14px;
+
+  th {
+    padding: 12px 20px;
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background-color var(--transition-fast);
+
+    &:hover {
+      background: var(--color-surface-hover);
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+
+  :global(.num) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  :global(.muted) {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  :global(.actionsCol) {
+    width: 1%;
+    text-align: right;
+  }
+}
+
+.cellTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cellText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cellMain {
+  font-weight: 600;
+  @include line-clamp(1);
+}
+
+.cellSub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  @include line-clamp(1);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}

@@ -24,10 +24,28 @@ const refreshClient = axios.create({
 
 let refreshPromise: Promise<string> | null = null;
 
+/** JWT ichidagi rolni o'qiydi (imzo serverda tekshiriladi, bu faqat qo'shimcha himoya) */
+function readRoleFromToken(token: string): string | null {
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return null;
+    const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
+    const role = (JSON.parse(json) as { role?: unknown }).role;
+    return typeof role === "string" ? role : null;
+  } catch {
+    return null;
+  }
+}
+
+const STAFF_TOKEN_ROLES = ["superadmin", "operator"];
+
 async function requestNewAccessToken(): Promise<string> {
   const run = async (): Promise<string> => {
     const { data } = await refreshClient.post<{ access: string }>("/auth/token/refresh/");
     if (!data?.access) throw new Error("Refresh javobida access token yo'q");
+    // cookie boshqa (oddiy) user'niki bo'lib qolgan bo'lsa, admin sessiyasini davom ettirmaymiz
+    const role = readRoleFromToken(data.access);
+    if (!role || !STAFF_TOKEN_ROLES.includes(role)) throw new Error("Token admin roliga tegishli emas");
     return data.access;
   };
 

@@ -19,7 +19,14 @@ interface DebouncedSearchProps {
 /** Har bir harfda emas, yozish to'xtagandan keyin qidiradi */
 export function DebouncedSearch({ value, onCommit, placeholder, className, delay = 400 }: DebouncedSearchProps) {
   const [text, setText] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
   const debounced = useDebouncedValue(text, delay);
+
+  // URL tashqaridan o'zgarsa (masalan, "Tozalash" bosilsa), input matnini ham yangilaymiz
+  if (value !== prevValue) {
+    setPrevValue(value);
+    if (value !== text.trim()) setText(value);
+  }
   const latest = useRef({ value, onCommit });
 
   useEffect(() => {

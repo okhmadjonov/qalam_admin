@@ -41,8 +41,10 @@ export function parseContentDispositionFilename(header: string | undefined | nul
 
 /** Fayl nomidan yo'l va xavfli belgilarni olib tashlaydi */
 export function sanitizeFilename(name: string): string {
-  const cleaned = name
-    .replace(/[/\\?%*:|"<>\u0000-\u001f]/g, "_")
+  const cleaned = Array.from(name)
+    .filter((char) => char.charCodeAt(0) >= 32) // ko'rinmas boshqaruv belgilari
+    .join("")
+    .replace(/[/\\?%*:|"<>]/g, "_")
     .replace(/^\.+/, "")
     .trim();
   return cleaned.slice(0, 200) || "fayl";

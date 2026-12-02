@@ -48,7 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [clearSession]);
 
+  // Tashqi tizim (server) bilan sinxronlash: holat tarmoq javobidan keyin o'rnatiladi
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     void restoreSession();
   }, [restoreSession]);
 

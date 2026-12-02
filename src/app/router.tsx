@@ -1,4 +1,3 @@
-import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 
 import { GuestOnly, RequireAuth, RequireRole } from "@/features/auth/guards";
@@ -7,16 +6,17 @@ import { AuthLayout } from "@/layouts/AuthLayout";
 import ErrorPage from "@/pages/ErrorPage";
 import LoginPage from "@/pages/LoginPage";
 
-// Sahifalar alohida bo'laklarga bo'linadi (code splitting): faqat ochilgan sahifa yuklanadi
-const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
-const PublicationsPage = lazy(() => import("@/pages/PublicationsPage"));
-const PublicationFormPage = lazy(() => import("@/pages/PublicationFormPage"));
-const AuthorsPage = lazy(() => import("@/pages/AuthorsPage"));
-const CategoriesPage = lazy(() => import("@/pages/CategoriesPage"));
-const DownloadRequestsPage = lazy(() => import("@/pages/DownloadRequestsPage"));
-const UsersPage = lazy(() => import("@/pages/UsersPage"));
-const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
-const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+import {
+  AuthorsPage,
+  CategoriesPage,
+  DashboardPage,
+  DownloadRequestsPage,
+  NotFoundPage,
+  ProfilePage,
+  PublicationFormPage,
+  PublicationsPage,
+  UsersPage,
+} from "./lazyPages";
 
 export const router = createBrowserRouter([
   {

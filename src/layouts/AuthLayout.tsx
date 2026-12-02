@@ -5,6 +5,8 @@ import { APP_NAME } from "@/utils/constants";
 
 import styles from "./AuthLayout.module.scss";
 
+const YEAR = new Date().getFullYear();
+
 export function AuthLayout() {
   return (
     <div className={styles.page}>
@@ -15,7 +17,7 @@ export function AuthLayout() {
         <Outlet />
       </main>
       <p className={styles.footer}>
-        © {new Date().getFullYear()} {APP_NAME}. Boshqaruv paneli
+        © {YEAR} {APP_NAME}. Boshqaruv paneli
       </p>
     </div>
   );

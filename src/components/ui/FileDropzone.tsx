@@ -39,19 +39,20 @@ export function FileDropzone({
   const [dragging, setDragging] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
-  // tanlangan rasm uchun vaqtinchalik ko'rish manzili (komponent yopilganda xotiradan o'chiriladi)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  // tanlangan rasm uchun vaqtinchalik ko'rish manzili (blob: URL)
+  const [preview, setPreview] = useState<{ file: File; url: string } | null>(null);
+  const previewRef = useRef<string | null>(null);
+
+  // komponent yopilganda blob URL xotiradan o'chiriladi
   useEffect(() => {
-    if (!value || kind !== "image") {
-      setPreviewUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(value);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [value, kind]);
+    return () => {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    };
+  }, []);
 
   const accept = extensions.map((ext) => `.${ext}`).join(",");
+  // forma tozalansa (value = null) eski ko'rinish avtomatik yashirinadi
+  const previewUrl = preview && preview.file === value ? preview.url : null;
   const shownImage = previewUrl ?? getSafeUrl(currentImageUrl);
   const shownError = localError ?? error;
 
@@ -59,7 +60,15 @@ export function FileDropzone({
     if (!file) return;
     const problem = validateFile(file, extensions, maxSizeMb);
     setLocalError(problem);
-    if (!problem) onChange(file);
+    if (problem) return;
+
+    if (kind === "image") {
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+      const url = URL.createObjectURL(file);
+      previewRef.current = url;
+      setPreview({ file, url });
+    }
+    onChange(file);
   };
 
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {

@@ -60,5 +60,18 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    rolldownOptions: {
+      output: {
+        // kutubxonalar alohida fayllarga ajraladi: ilova kodi o'zgarsa, ular brauzer keshida qoladi
+        codeSplitting: {
+          groups: [
+            { name: "react", test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
+            { name: "data", test: /node_modules[\\/](@tanstack|axios)[\\/]/ },
+            { name: "forms", test: /node_modules[\\/](zod|react-hook-form|@hookform)[\\/]/ },
+            { name: "vendor", test: /node_modules[\\/]/ },
+          ],
+        },
+      },
+    },
   },
 });
